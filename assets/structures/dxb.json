@@ -156,7 +156,7 @@
           },
           "subFields": [
             {
-              "name": "Receiver",
+              "name": "Endpoint",
               "byteSize": 21,
               "parser": { "type": "endpoint" }
             },
