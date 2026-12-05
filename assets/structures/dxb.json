@@ -367,6 +367,7 @@
       "fields": [
         {
           "name": "Body",
+          "parser": { "type": "array" },
           "byteSize": "remaining",
           "category": "purple"
         }
