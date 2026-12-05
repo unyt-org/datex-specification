@@ -189,22 +189,27 @@
       "name": "Block Header",
       "fields": [
         {
-          "name": "Context ID",
+          "name": "Block ID",
           "category": "purple",
-          "byteSize": 4,
-          "parser": { "type": "uint" }
-        },
-        {
-          "name": "Section Index",
-          "category": "purple",
-          "byteSize": 2,
-          "parser": { "type": "uint" }
-        },
-        {
-          "name": "Block Number",
-          "category": "purple",
-          "byteSize": 2,
-          "parser": { "type": "uint" }
+          "byteSize": 8,
+          "parser": { "type": "uint" },
+          "subFields": [
+            {
+              "name": "Context Id",
+              "byteSize": 4,
+              "parser": { "type": "uint" }
+            },
+            {
+              "name": "Section Index",
+              "byteSize": 2,
+              "parser": { "type": "uint" }
+            },
+            {
+              "name": "Block Number",
+              "byteSize": 2,
+              "parser": { "type": "uint" }
+            }
+          ]
         },
         {
           "name": "Flags and Timestamp",
