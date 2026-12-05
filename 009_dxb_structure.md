@@ -89,7 +89,7 @@ A DATEX Block consists of 4 main sections:
 
 | Field    | Size     | Type     |
 | :------- | :------- | :------- |
-| Receiver | 21 bytes | endpoint |
+| Endpoint | 21 bytes | endpoint |
 | Key      | 72 bytes | hex      |
 
 </speck-table>
