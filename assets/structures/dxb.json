@@ -272,6 +272,7 @@
             },
             {
               "name": "Has Skip after Block",
+              "id": "has-skip-after-block",
               "length": 1,
               "parser": { "type": "boolean" }
             },
@@ -292,6 +293,13 @@
               "parser": { "type": "uint" }
             }
           ]
+        },
+        {
+          "name": "Skip After Block",
+          "category": "yellow",
+          "byteSize": 2,
+          "parser": { "type": "uint" },
+          "if": { "equals": ["has-skip-after-block", true] }
         },
         {
           "name": "Lifetime",
