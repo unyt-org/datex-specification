@@ -98,13 +98,14 @@ A DATEX Block consists of 4 main sections:
 
 <speck-table level="2" file="./assets/structures/dxb.json" section="Block Header">
 
-| Field                                                    | Size     | Type     | Condition (for optional fields)    |
-| :------------------------------------------------------- | :------- | :------- | :--------------------------------- |
-| [Block ID](#block-header-block-id)                       | 8 bytes  | -        | -                                  |
-| [Flags and Timestamp](#block-header-flags-and-timestamp) | 8 bytes  | bitmask  | -                                  |
-| Lifetime                                                 | 4 bytes  | uint32   | `Has Lifetime` equals `true`       |
-| Represented By                                           | 21 bytes | endpoint | `Has Represented By` equals `true` |
-| IV                                                       | 16 bytes | -        | `Has IV` equals `true`             |
+| Field                                                    | Size     | Type     | Condition (for optional fields)      |
+| :------------------------------------------------------- | :------- | :------- | :----------------------------------- |
+| [Block ID](#block-header-block-id)                       | 8 bytes  | -        | -                                    |
+| [Flags and Timestamp](#block-header-flags-and-timestamp) | 8 bytes  | bitmask  | -                                    |
+| Skip After Block                                         | 2 bytes  | uint16   | `Has Skip after Block` equals `true` |
+| Lifetime                                                 | 4 bytes  | uint32   | `Has Lifetime` equals `true`         |
+| Represented By                                           | 21 bytes | endpoint | `Has Represented By` equals `true`   |
+| IV                                                       | 16 bytes | -        | `Has IV` equals `true`               |
 
 <a id="block-header-block-id"></a>
 
