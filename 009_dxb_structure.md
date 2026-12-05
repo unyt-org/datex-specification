@@ -20,22 +20,21 @@ A DATEX Block consists of 4 main sections:
 
 <speck-table level="2" file="./assets/structures/dxb.json" section="Routing Header">
 
-| Field                                                      | Size                              | Type     | Condition (for optional fields)                                                           |
-| :--------------------------------------------------------- | :-------------------------------- | :------- | :---------------------------------------------------------------------------------------- |
-| Magic Number                                               | 2 bytes                           | array    | -                                                                                         |
-| Version                                                    | 1 byte                            | uint8    | -                                                                                         |
-| Block Size                                                 | 2 bytes                           | uint16   | -                                                                                         |
-| [Flags](#routing-header-flags)                             | 1 byte                            | bitmask  | -                                                                                         |
-| Checksum                                                   | 4 bytes                           | uint32   | `Has Checksum` equals `true`                                                              |
-| Distance                                                   | 1 byte                            | uint8    | -                                                                                         |
-| TTL                                                        | 1 byte                            | uint8    | -                                                                                         |
-| Sender                                                     | 21 bytes                          | endpoint | -                                                                                         |
-| Receivers Pointer ID                                       | 26 bytes                          | pointer  | [`Receiver Type`](#routing-header-receiver-type) equals `"Pointer"`                       |
-| Number of Receivers                                        | 1 byte                            | uint8    | [`Receiver Type`](#routing-header-receiver-type) in (`"Receivers"`,`"ReceiversWithKeys"`) |
-| Receivers                                                  | 21 bytes x `Number of Receivers`  | endpoint | [`Receiver Type`](#routing-header-receiver-type) equals `"Receivers"`                     |
-| [Receivers with Keys](#routing-header-receivers-with-keys) | 533 bytes x `Number of Receivers` | -        | [`Receiver Type`](#routing-header-receiver-type) equals `"ReceiversWithKeys"`             |
-| Signature                                                  | 64 bytes                          | string   | [`Signature Type`](#routing-header-signature-type) equals `"Unencrypted"`                 |
-| Encrypted Signature                                        | 64 bytes                          | string   | [`Signature Type`](#routing-header-signature-type) equals `"Encrypted"`                   |
+| Field                                                      | Size                             | Type     | Condition (for optional fields)                                                           |
+| :--------------------------------------------------------- | :------------------------------- | :------- | :---------------------------------------------------------------------------------------- |
+| Magic Number                                               | 2 bytes                          | array    | -                                                                                         |
+| Version                                                    | 1 byte                           | uint8    | -                                                                                         |
+| Block Size                                                 | 2 bytes                          | uint16   | -                                                                                         |
+| [Flags](#routing-header-flags)                             | 1 byte                           | bitmask  | -                                                                                         |
+| Checksum                                                   | 4 bytes                          | uint32   | `Has Checksum` equals `true`                                                              |
+| Distance                                                   | 1 byte                           | uint8    | -                                                                                         |
+| TTL                                                        | 1 byte                           | uint8    | -                                                                                         |
+| Sender                                                     | 21 bytes                         | endpoint | -                                                                                         |
+| Receivers Pointer ID                                       | 26 bytes                         | pointer  | [`Receiver Type`](#routing-header-receiver-type) equals `"Pointer"`                       |
+| Number of Receivers                                        | 1 byte                           | uint8    | [`Receiver Type`](#routing-header-receiver-type) in (`"Receivers"`,`"ReceiversWithKeys"`) |
+| Receivers                                                  | 21 bytes x `Number of Receivers` | endpoint | [`Receiver Type`](#routing-header-receiver-type) equals `"Receivers"`                     |
+| [Receivers with Keys](#routing-header-receivers-with-keys) | 93 bytes x `Number of Receivers` | -        | [`Receiver Type`](#routing-header-receiver-type) equals `"ReceiversWithKeys"`             |
+| Signature                                                  | 64 bytes                         | string   | [`Signature Type`](#routing-header-signature-type) equals `"Signed"`                      |
 
 <a id="routing-header-flags"></a>
 
@@ -43,7 +42,7 @@ A DATEX Block consists of 4 main sections:
 
 | Field                                              | Size   | Type    |
 | :------------------------------------------------- | :----- | :------ |
-| [Signature Type](#routing-header-signature-type)   | 2 bits | enum    |
+| [Signature Type](#routing-header-signature-type)   | 1 bit  | enum    |
 | [Encryption Type](#routing-header-encryption-type) | 1 bit  | enum    |
 | [Receiver Type](#routing-header-receiver-type)     | 2 bits | enum    |
 | Is Bounce Back                                     | 1 bit  | boolean |
@@ -55,12 +54,10 @@ A DATEX Block consists of 4 main sections:
 
 **Enum Mapping:**
 
-| Integer Value | Mapped Value    |
-| :------------ | :-------------- |
-| `0b00`        | `"None"`        |
-| `0b10`        | `"Unencrypted"` |
-| `0b11`        | `"Encrypted"`   |
-| `0b01`        | `"Invalid"`     |
+| Integer Value | Mapped Value |
+| :------------ | :----------- |
+| `0b0`         | `"None"`     |
+| `0b1`         | `"Signed"`   |
 
 <a id="routing-header-encryption-type"></a>
 
@@ -90,10 +87,10 @@ A DATEX Block consists of 4 main sections:
 
 ### 9.2.2 Receivers with Keys
 
-| Field    | Size      | Type     |
-| :------- | :-------- | :------- |
-| Receiver | 21 bytes  | endpoint |
-| Key      | 512 bytes | hex      |
+| Field    | Size     | Type     |
+| :------- | :------- | :------- |
+| Receiver | 21 bytes | endpoint |
+| Key      | 72 bytes | hex      |
 
 </speck-table>
 
