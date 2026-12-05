@@ -103,7 +103,7 @@ A DATEX Block consists of 4 main sections:
 
 | Field                                                    | Size     | Type     | Condition (for optional fields)    |
 | :------------------------------------------------------- | :------- | :------- | :--------------------------------- |
-| [Block ID](#block-header-block-id)                       | 8 bytes  | uint64   | -                                  |
+| [Block ID](#block-header-block-id)                       | 8 bytes  | -        | -                                  |
 | [Flags and Timestamp](#block-header-flags-and-timestamp) | 8 bytes  | bitmask  | -                                  |
 | Lifetime                                                 | 4 bytes  | uint32   | `Has Lifetime` equals `true`       |
 | Represented By                                           | 21 bytes | endpoint | `Has Represented By` equals `true` |
