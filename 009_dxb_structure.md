@@ -103,17 +103,25 @@ A DATEX Block consists of 4 main sections:
 
 | Field                                                    | Size     | Type     | Condition (for optional fields)    |
 | :------------------------------------------------------- | :------- | :------- | :--------------------------------- |
-| Context ID                                               | 4 bytes  | uint32   | -                                  |
-| Section Index                                            | 2 bytes  | uint16   | -                                  |
-| Block Number                                             | 2 bytes  | uint16   | -                                  |
+| [Block ID](#block-header-block-id)                       | 8 bytes  | uint64   | -                                  |
 | [Flags and Timestamp](#block-header-flags-and-timestamp) | 8 bytes  | bitmask  | -                                  |
 | Lifetime                                                 | 4 bytes  | uint32   | `Has Lifetime` equals `true`       |
 | Represented By                                           | 21 bytes | endpoint | `Has Represented By` equals `true` |
 | IV                                                       | 16 bytes | -        | `Has IV` equals `true`             |
 
+<a id="block-header-block-id"></a>
+
+### 9.3.1 Block ID
+
+| Field         | Size    | Type   |
+| :------------ | :------ | :----- |
+| Context Id    | 4 bytes | uint32 |
+| Section Index | 2 bytes | uint16 |
+| Block Number  | 2 bytes | uint16 |
+
 <a id="block-header-flags-and-timestamp"></a>
 
-### 9.3.1 Flags and Timestamp
+### 9.3.2 Flags and Timestamp
 
 | Field                                  | Size    | Type    |
 | :------------------------------------- | :------ | :------ |
@@ -134,7 +142,7 @@ A DATEX Block consists of 4 main sections:
 
 <a id="block-header-block-type"></a>
 
-#### 9.3.1.1 Block Type
+#### 9.3.2.1 Block Type
 
 **Enum Mapping:**
 
